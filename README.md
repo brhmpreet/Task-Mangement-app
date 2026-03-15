@@ -1,4 +1,4 @@
-# CRUD Task Management App
+# Task Management App
 
 A minimal task management app with a Spring Boot (Java, MySQL, JWT) backend and React (Vite) frontend, dockerized for deployment.
 
