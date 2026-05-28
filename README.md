@@ -1,6 +1,6 @@
 # Task Management App
 
-A minimal task management app with a Spring Boot (Java, MySQL, JWT) backend and React (Vite) frontend, dockerized for deployment.
+A task management app with a Spring Boot (Java, MySQL, JWT) backend and React (Vite) frontend, dockerized for deployment.
 
 ## Features
 
@@ -64,20 +64,6 @@ CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
 VITE_API_URL=http://localhost:8080
 ```
 
-## Deploy
-
-### Option A: Railway (or Render)
-
-1. Push the repo to GitHub.
-2. **Railway**: Create a project, add MySQL, then add Backend (root directory `backend`, Dockerfile) and Frontend (root directory `frontend`, Dockerfile or static build). Set env vars for backend: `SPRING_DATASOURCE_*`, `JWT_SECRET`, `CORS_ALLOWED_ORIGINS` (your frontend URL). For frontend set `VITE_API_URL` to the backend public URL. Generate domains for both services.
-3. **Render**: Create Web Service (backend) and Static Site or Web Service (frontend). Add MySQL or use an external DB. Configure env vars and public URLs similarly.
-
-### Option B: VPS (DigitalOcean / AWS EC2 / Linode)
-
-1. Provision an Ubuntu 22.04 server; open ports 22, 80, 443 (and optionally 8080 if not using a reverse proxy).
-2. Install Docker and Docker Compose v2.
-3. Clone the repo, create `.env` with production values (`MYSQL_ROOT_PASSWORD`, `JWT_SECRET`, `CORS_ALLOWED_ORIGINS`, `VITE_API_URL` if needed).
-4. Run `docker compose up -d --build`. Optionally put Nginx in front: proxy `/` to frontend (port 80 or 3000) and `/api` to backend (port 8080), then set frontend API base URL to `/api` for same-origin. Use Certbot for HTTPS.
 
 ## API
 
